@@ -38,7 +38,11 @@ if (!adminCommands.has(args[0])) {
 
     if (PI_LEARN_MATH !== "0" && (wrapped || (rendererReady && kittyTerminal))) {
       // Herdr displays TFormula's image placements on the regular screen.
-      launchArgs.unshift("--tui-mode", "regular", "--extension", join(root, "integrations", "raw-latex.ts"));
+      launchArgs.unshift(
+        "--tui-mode", "regular",
+        "--extension", join(root, "integrations", "raw-latex.ts"),
+        "--extension", join(root, "integrations", "plain-editor.ts"),
+      );
       if (!wrapped) {
         entry = tformula;
         launchArgs = ["--no-history", "--", process.execPath, pi, ...launchArgs];
